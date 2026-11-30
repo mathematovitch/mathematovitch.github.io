@@ -244,7 +244,7 @@ Par défaut mode élève. **Documents prof** (`profkey.is_secret()` de
 `tools/profkey.py`) : types `Seq`, `Prep`, `DS` (`PROF_TYPES`, toute
 extension), les corrigés `…-Corr.*`, tout ce qui est sous un `_Archive/`, les `.tex` contenant
 `\ifcorrige`, et **tout le contenu de `Utils/Devoir-Commun/`** (`profkey.PROF_DIRS`, 2026-11-30 :
-sujets de devoir commun, à cacher avant l'épreuve ; noms libres, ex. `DC1-4e-Mathematiques-v0.tex, présentation calquée sur un sujet du DNB, sans Mathdoc`,
+sujets de devoir commun, à cacher avant l'épreuve ; noms libres, ex. `DC1-4e-Mathematiques-v0.tex`, présentation calquée sur un sujet du DNB, sans Mathdoc,
 sujet + `-Corr` compilés par `compile_corriges()` via `ENC_ROOTS` ; dossier exclu du legacy). Ils ne sont publiés que **chiffrés** (`X.enc`), à la demande de
 l'utilisateur (le masquage seul ne lui suffisait pas) :
 
