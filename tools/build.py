@@ -75,6 +75,8 @@ SEQ_RE = re.compile(r"^S(\d{2})-(.+)$")
 # archives ne sont visibles qu'en mode prof, et publiés seulement chiffrés (X.enc, tools/profkey.py),
 # déchiffrés dans le navigateur par assets/prof.js.
 PROF_TYPES = profkey.PROF_TYPES
+# Racines parcourues pour chiffrer : niveaux, et dossiers entièrement prof (Utils/Devoir-Commun)
+ENC_ROOTS = [*LEVELS, *profkey.PROF_DIRS]
 PROF_KEY = "mathematovitch-prof"   # localStorage : session prof, partagée avec term/ (assets/prof.js)
 PROF_JS = ASSETS / "prof.js"
 
@@ -186,6 +188,7 @@ def listdir(d):
 def is_prof(p):
     m = DOC_RE.match(base(p).stem)
     return ("_Archive" in p.relative_to(ROOT).parts or profkey.is_corr(base(p).name)
+            or profkey.in_prof_dir(p.relative_to(ROOT).as_posix())
             or (bool(m) and m[1] in PROF_TYPES))
 
 
@@ -326,12 +329,13 @@ def compile_corriges():
     """Sources à corrigé (\\ifcorrige) : le sujet, puis le corrigé …-Corr.pdf compilé avec
     \\aveccorrige défini ; pour un DS PMF (\\dsimprime), aussi …-Copies.pdf (\\aveccopies : copies
     numérotées à imprimer). Seulement si le .tex est plus récent que l'un des PDF."""
-    for lvl in LEVELS:
+    for lvl in ENC_ROOTS:
         if not (ROOT / lvl).is_dir():
             continue
         for tex in sorted((ROOT / lvl).rglob("*.tex")):
             m = DOC_RE.match(tex.stem)
-            if not m or m[1] not in ("Ex", "Act", "DS") or "\\ifcorrige" not in tex.read_text("utf-8", "replace"):
+            free = lvl in profkey.PROF_DIRS  # devoir commun : nom libre
+            if not free and (not m or m[1] not in ("Ex", "Act", "DS")) or "\\ifcorrige" not in tex.read_text("utf-8", "replace"):
                 continue
             corr = corr_of(tex.with_suffix(".pdf"))
             jobs = [(tex.stem, ""), (corr.stem, "\\def\\aveccorrige{}")]
@@ -363,7 +367,7 @@ def encrypt_secrets():
     (sur un clone neuf, qui n'a que des .enc, on ne touche à rien)."""
     key = profkey.load_key()
     plain, made, todo = [], 0, 0
-    for lvl in LEVELS:
+    for lvl in ENC_ROOTS:
         for p in sorted((ROOT / lvl).rglob("*")) if (ROOT / lvl).is_dir() else []:
             if not p.is_file() or p.suffix == profkey.ENC or not secret(p):
                 continue
@@ -382,7 +386,7 @@ def encrypt_secrets():
                 made += 1
     dirs = {p.parent for p in plain}
     removed, kept = 0, []
-    for lvl in LEVELS:
+    for lvl in ENC_ROOTS:
         for x in sorted((ROOT / lvl).rglob("*" + profkey.ENC)) if (ROOT / lvl).is_dir() else []:
             if base(x).exists():
                 continue
@@ -408,10 +412,11 @@ def write_gitignore(plain):
     for lvl in LEVELS:
         lines += [f"/{lvl}/**/_Archive/**", f"!/{lvl}/**/_Archive/**/"]
         lines += [f"/{lvl}/**/{t}-*" for t in PROF_TYPES] + [f"/{lvl}/**/*{profkey.CORR}.*"]
+    lines += [f"/{d}/**" for d in profkey.PROF_DIRS] + [f"!/{d}/**/" for d in profkey.PROF_DIRS]
     lines += [f"!*{profkey.ENC}", "!index.html"]
     # en clair présents, ou connus par leur .enc : même bloc sur un clone qui n'a que les .enc
     names = {p.relative_to(ROOT).as_posix() for p in plain}
-    names |= {base(x).relative_to(ROOT).as_posix() for lvl in LEVELS if (ROOT / lvl).is_dir()
+    names |= {base(x).relative_to(ROOT).as_posix() for lvl in ENC_ROOTS if (ROOT / lvl).is_dir()
               for x in (ROOT / lvl).rglob("*" + profkey.ENC)}
     lines += sorted("/" + esc(n) for n in names)
     block = "\n".join([GI_BEGIN, *lines, GI_END]) + "\n"
@@ -983,7 +988,7 @@ def build_seq(d, level):
 
 def reserved(d, body):
     """Pages d'archives : contenu visible en mode prof seulement."""
-    if "_Archive" not in d.relative_to(ROOT).parts:
+    if "_Archive" not in d.relative_to(ROOT).parts and not profkey.in_prof_dir(d.relative_to(ROOT).as_posix()):
         return body
     return f'<p class="eleve sub">Réservé au professeur.</p><div class="prof">{body}</div>'
 
@@ -999,7 +1004,7 @@ def file_rows(d, files):
 def build_generic(d):
     dirs, files = listdir(d)
     rows = "".join(
-        f'<a class="row" href="{rel(d, s)}/index.html"><span class="ico">{icon(d, "dossier", 16)}</span>'
+        f'<a class="row{" prof" if is_prof(s) else ""}" href="{rel(d, s)}/index.html"><span class="ico">{icon(d, "dossier", 16)}</span>'
         f'<span class="name">{e(label(s))}/</span><span class="meta mono">{ndocs(s)} fichiers</span></a>'
         for s in dirs) + file_rows(d, files)
     body = (f'<h1>{dir_icon(d, d) if d.name in SECTION_ICONS else icon(d, "dossier-ouvert")}{e(label(d))}</h1><p class="sub">{len(dirs)} dossiers · {len(files)} fichiers</p>'
@@ -1248,8 +1253,8 @@ def build_term_fs():
     """assets/fs.json : seule source de données du terminal (pas d'API, site statique). Le
     terminal est un dépôt à part (mathematovitch/term, servi à /term/) qui lit ce fichier."""
     data = {"title": SITE_TITLE, "author": AUTHOR, "school": SCHOOL, "year": school_year(),
-            "hidden": sorted(HIDDEN_EXT), "prof": [f"{t}-" for t in PROF_TYPES] + ["_Archive"], "prof_suffix": [profkey.CORR],
-            "enc": sorted(base(x).relative_to(ROOT).as_posix() for lvl in LEVELS if (ROOT / lvl).is_dir()
+            "hidden": sorted(HIDDEN_EXT), "prof": [f"{t}-" for t in PROF_TYPES] + ["_Archive"] + [d.rsplit("/", 1)[-1] for d in profkey.PROF_DIRS], "prof_suffix": [profkey.CORR],
+            "enc": sorted(base(x).relative_to(ROOT).as_posix() for lvl in ENC_ROOTS if (ROOT / lvl).is_dir()
                           for x in (ROOT / lvl).rglob("*" + profkey.ENC)),
             "tree": term_tree(ROOT)}
     (ASSETS / "fs.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")

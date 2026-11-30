@@ -33,13 +33,13 @@ for name in "${sections[@]}"; do
     out="$LEGACY/$name/index.html"
     mkdir -p "$LEGACY/$name"
 
-    # Documents du mode prof (DS, Seq, Prep, corrigés …-Corr : tools/profkey.py) exclus.
+    # Documents du mode prof (DS, Seq, Prep, corrigés …-Corr, Utils/Devoir-Commun : tools/profkey.py) exclus.
     (cd "$name" && tree -H "/$name" \
          --noreport \
          --dirsfirst \
          -T "Cours de Maths/$name" \
          --charset utf-8 \
-         -I "index.html|*.tex|*.sty|*.enc|images|*-Corr.*|DS-*|Seq-*|Prep-*" \
+         -I "index.html|*.tex|*.sty|*.enc|images|*-Corr.*|DS-*|Seq-*|Prep-*|Devoir-Commun" \
          -o "../$out")
 
     # tree colle le « . » du dossier courant au préfixe : /Sixieme./x -> /Sixieme/x

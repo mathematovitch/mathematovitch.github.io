@@ -40,6 +40,9 @@ ENC = ".enc"
 LEVEL_DIRS = {"Sixieme", "Cinquieme", "Quatrieme", "Troisieme"}
 PROF_TYPES = ("Seq", "Prep", "DS")
 PROF_RE = re.compile(rf"^({'|'.join(PROF_TYPES)})-")
+# Dossiers hors niveaux entièrement réservés au professeur (tout y est chiffré) : sujets de
+# devoir commun, publiés avant l'épreuve (demande de l'utilisateur, 2026-11-30).
+PROF_DIRS = ("Utils/Devoir-Commun",)
 CORR = "-Corr"  # corrigé = nom du sujet + -Corr : Ex-6C04-01-Nom.pdf -> Ex-6C04-01-Nom-Corr.pdf
 
 
@@ -47,10 +50,17 @@ def is_corr(name):
     return PurePosixPath(name).stem.endswith(CORR)
 
 
+def in_prof_dir(rel):
+    """`rel` est dans (ou est) un dossier de PROF_DIRS."""
+    return any(rel == d or rel.startswith(d + "/") for d in PROF_DIRS)
+
+
 def is_secret(rel, read_text):
     """`rel` : chemin relatif à la racine du dépôt ; `read_text()` : son contenu (lu seulement
     pour un .tex). Vrai pour un fichier en clair qui ne doit pas être commité."""
     p = PurePosixPath(rel)
+    if in_prof_dir(rel):
+        return p.name != "index.html" and p.suffix != ENC and not p.name.startswith(".")
     if not p.parts or p.parts[0] not in LEVEL_DIRS or p.name == "index.html" \
             or p.suffix == ENC or p.name.startswith("."):
         return False
