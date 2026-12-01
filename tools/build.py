@@ -1179,6 +1179,11 @@ MOVED = [
     ("/Quatrieme/S09-Perimetres-Aires/", "/Quatrieme/S10-Perimetres-Aires/", "4C09", "4C10"),
     ("/Quatrieme/S08-Proportionnalite/", "/Quatrieme/S09-Proportionnalite/", "4C08", "4C09"),
     ("/Quatrieme/S07-Puissances/", "/Quatrieme/S08-Puissances/", "4C07", "4C08"),
+    # 2026-12-01 : nouvelle fiche Ex-6C05-06 (droites graduées, aller plus loin), les fiches suivantes décalées
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-09-Tableau-de-Numeration", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-10-Tableau-de-Numeration", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Arrondir", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-09-Arrondir", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Valeur-Approchee", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Valeur-Approchee", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-06-Comparer-et-Encadrer", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Comparer-et-Encadrer", "", ""),
 ]
 
 
