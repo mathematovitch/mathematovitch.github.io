@@ -46,8 +46,8 @@
 \textbf{6C05-NUM10} & \textbf{Lire et écrire} un nombre décimal \hfill (partie 2)\\
 \textbf{6C05-NUM11} & \textbf{Décomposer} un nombre décimal \hfill (partie 3)\\
 \textbf{6C05-NUM12} & Placer un décimal sur une \textbf{demi-droite graduée} \hfill (partie 4)\\
-\textbf{6C05-NUM13} & \textbf{Comparer} et \textbf{encadrer} des décimaux \hfill (partie 5)\\
-\textbf{6C05-NUM14} & Donner une \textbf{valeur approchée} ou un \textbf{arrondi} \hfill (partie 6)\\
+\textbf{6C05-NUM13} & \textbf{Comparer}, \textbf{ranger}, \textbf{encadrer}, \textbf{intercaler} des décimaux \hfill (parties 5 à 8)\\
+\textbf{6C05-NUM14} & Donner une \textbf{valeur approchée} ou un \textbf{arrondi} \hfill (partie 9)\\
 \end{tabular}
 \end{tcolorbox}
 
@@ -221,8 +221,8 @@ Le point $M(5,3)$ est placé. \quad Je place les points $N(5,8)$ \quad $P(6,1)$ 
 
 \ifve\else
 %% ------------------------------------------------------------------
-\section{Comparer, ranger et encadrer}
-\comp{6C05-NUM13}{comparer et encadrer des décimaux \hfill \textit{Fiches Ex-6C05-08 à 11}}
+\section{Comparer deux nombres décimaux}
+\comp{6C05-NUM13}{comparer deux décimaux \hfill \textit{Fiche Ex-6C05-08}}
 
 \begin{propriete}[Comparer deux décimaux]
 \begin{enumerate}
@@ -233,15 +233,73 @@ Le point $M(5,3)$ est placé. \quad Je place les points $N(5,8)$ \quad $P(6,1)$ 
 
 \begin{exemple}
 Comparer $4,7$ et $4,65$ : même partie entière $4$ ; dixièmes : $7 > 6$ ; donc $4,7 > 4,65$.\\
-\textit{Astuce :} on ajoute des zéros inutiles pour avoir autant de chiffres : $4,70 > 4,65$.
+Comparer $5,38$ et $5,34$ : même partie entière, mêmes dixièmes ; centièmes : $8 > 4$ ; donc $5,38 > 5,34$.
 \end{exemple}
 
-\begin{vocabulaire}
-\textbf{Ranger dans l'ordre croissant} : du plus petit au plus grand ($<$).
-\textbf{Ordre décroissant} : du plus grand au plus petit ($>$).\\
-\textbf{Encadrer} un nombre, c'est l'écrire entre deux nombres :
-$\;7 < 7,38 < 8$ \;(à l'unité), \quad $7,3 < 7,38 < 7,4$ \;(au dixième).
-\end{vocabulaire}
+\begin{remarque}
+$7,68 < 7,8$ \ car \ $7,8$ c'est $7,80$ en vrai : $68$ centièmes $<$ $80$ centièmes.\\
+Le nombre qui a le \textbf{plus de chiffres} n'est \textbf{pas forcément le plus grand} !
+\end{remarque}
+
+%% ------------------------------------------------------------------
+\section{Ranger des nombres décimaux}
+\comp{6C05-NUM13}{ranger des décimaux \hfill \textit{Fiche Ex-6C05-09}}
+
+\begin{definition}
+Ranger dans l'\textbf{ordre croissant}, c'est ranger du \textbf{plus petit} au \textbf{plus grand} (avec $<$).\\
+Ranger dans l'\textbf{ordre décroissant}, c'est ranger du \textbf{plus grand} au \textbf{plus petit} (avec $>$).
+\end{definition}
+
+\begin{exemple}
+Ranger $2,5$ \ ; \ $2,05$ \ ; \ $3$ \ ; \ $2,45$. \quad J'écris : $2,50$ \ ; \ $2,05$ \ ; \ $3,00$ \ ; \ $2,45$.\\
+Ordre croissant : $2,05 < 2,45 < 2,5 < 3$. \qquad Ordre décroissant : $3 > 2,5 > 2,45 > 2,05$.
+\end{exemple}
+
+\begin{remarque}
+Pour ranger, j'écris tous les nombres avec \textbf{autant de chiffres après la virgule}
+(j'ajoute des zéros inutiles) : $2,5$ c'est $2,50$ en vrai, donc $2,45 < 2,5$.
+\end{remarque}
+
+%% ------------------------------------------------------------------
+\section{Encadrer un nombre décimal}
+\comp{6C05-NUM13}{encadrer un décimal \hfill \textit{Fiche Ex-6C05-10}}
+
+\begin{definition}
+\textbf{Encadrer} un nombre, c'est l'écrire entre deux nombres.\\
+\textbf{À l'unité} : entre deux nombres \textbf{entiers qui se suivent}.\\
+\textbf{Au dixième} : entre deux nombres à \textbf{un chiffre après la virgule qui se suivent}.
+\end{definition}
+
+\begin{exemple}
+À l'unité : $7 < 7,38 < 8$. \qquad Au dixième : $7,3 < 7,38 < 7,4$.\\
+À l'unité : $0 < 0,45 < 1$. \qquad Au dixième : $2,9 < 2,95 < 3,0$.
+\end{exemple}
+
+\begin{remarque}
+À l'unité, je regarde la \textbf{partie entière} : $7,38 \to 7$, puis $7 + 1 = 8$.\\
+Au dixième, je garde le \textbf{chiffre des dixièmes} : $7,38 \to 7,3$, puis $7,3 + 0,1 = 7,4$.
+\end{remarque}
+
+\newpage
+%% ------------------------------------------------------------------
+\section{Intercaler un nombre décimal}
+\comp{6C05-NUM13}{intercaler un décimal \hfill \textit{Fiche Ex-6C05-11}}
+
+\begin{definition}
+\textbf{Intercaler} un nombre entre deux nombres, c'est trouver un nombre \textbf{plus grand que le premier}
+et \textbf{plus petit que le second}.
+\end{definition}
+
+\begin{exemple}
+Entre $6$ et $7$ : $6 < 6,5 < 7$. \qquad
+Entre $3,4$ et $3,5$ : j'écris $3,40$ et $3,50$, donc $3,4 < 3,45 < 3,5$.
+\end{exemple}
+
+\begin{remarque}
+C'est \textbf{toujours possible} : entre deux nombres décimaux différents, il y a toujours
+d'autres nombres décimaux (il suffit d'ajouter des zéros). Il y a donc \textbf{plusieurs réponses} :
+$3,41$ \ ; \ $3,45$ \ ; \ $3,499$\ldots\ sont tous entre $3,4$ et $3,5$.
+\end{remarque}
 
 %% ------------------------------------------------------------------
 \section{Valeur approchée et arrondi}
