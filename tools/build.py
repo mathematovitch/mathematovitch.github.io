@@ -1184,6 +1184,15 @@ MOVED = [
     ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Arrondir", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-09-Arrondir", "", ""),
     ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Valeur-Approchee", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Valeur-Approchee", "", ""),
     ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-06-Comparer-et-Encadrer", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Comparer-et-Encadrer", "", ""),
+    # 2026-12-02 : fiche 07 « comparer et encadrer » découpée en 4 (08 comparer, 09 ranger, 10 encadrer,
+    # 11 intercaler), tableau de numération passé en 04, le reste décalé
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-10-Tableau-de-Numeration", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-04-Tableau-de-Numeration", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-09-Arrondir", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-13-Arrondir", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Valeur-Approchee", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-12-Valeur-Approchee", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Comparer-et-Encadrer", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-08-Comparer-des-Decimaux", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-06-Droites-Graduees-Aller-Plus-Loin", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-07-Droites-Graduees-Aller-Plus-Loin", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-05-Placer-un-Point", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-06-Placer-un-Point", "", ""),
+    ("/Sixieme/S05-Nombres-Decimaux/Ex-6C05-04-Lire-une-Abscisse", "/Sixieme/S05-Nombres-Decimaux/Ex-6C05-05-Lire-une-Abscisse", "", ""),
 ]
 
 
