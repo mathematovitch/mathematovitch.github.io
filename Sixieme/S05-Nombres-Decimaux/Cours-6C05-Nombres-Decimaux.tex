@@ -47,7 +47,7 @@
 \textbf{6C05-NUM11} & \textbf{Décomposer} un nombre décimal \hfill (partie 3)\\
 \textbf{6C05-NUM12} & Placer un décimal sur une \textbf{demi-droite graduée} \hfill (partie 4)\\
 \textbf{6C05-NUM13} & \textbf{Comparer}, \textbf{ranger}, \textbf{encadrer}, \textbf{intercaler} des décimaux \hfill (parties 5 à 8)\\
-\textbf{6C05-NUM14} & Donner une \textbf{valeur approchée} ou un \textbf{arrondi} \hfill (partie 9)\\
+\textbf{6C05-NUM14} & Donner une \textbf{valeur approchée} ou un \textbf{arrondi} \hfill (parties 9 et 10)\\
 \end{tabular}
 \end{tcolorbox}
 
@@ -302,13 +302,32 @@ $3,41$ \ ; \ $3,45$ \ ; \ $3,499$\ldots\ sont tous entre $3,4$ et $3,5$.
 \end{remarque}
 
 %% ------------------------------------------------------------------
-\section{Valeur approchée et arrondi}
-\comp{6C05-NUM14}{donner une valeur approchée ou un arrondi \hfill \textit{Fiches Ex-6C05-12 et 13}}
+\section{Valeur approchée}
+\comp{6C05-NUM14}{donner une valeur approchée \hfill \textit{Fiche Ex-6C05-12}}
 
 \begin{definition}
-Dans l'encadrement $7,3 < 7,38 < 7,4$ :
-$7,3$ est la valeur approchée \textbf{par défaut} au dixième, $7,4$ la valeur approchée \textbf{par excès}.\\
-L'\textbf{arrondi} est la valeur approchée la \textbf{plus proche} du nombre.
+Dans l'encadrement $7,3 < 7,38 < 7,4$ :\\
+$7,3$ est la valeur approchée \textbf{par défaut} au dixième (juste en dessous),\\
+$7,4$ est la valeur approchée \textbf{par excès} au dixième (juste au-dessus).
+\end{definition}
+
+\begin{exemple}
+$5 < 5,7 < 6$ : à l'unité, $5$ est la valeur approchée par défaut de $5,7$ et $6$ la valeur approchée par excès.\\
+$2,6 < 2,61 < 2,7$ : au dixième, $2,6$ par défaut et $2,7$ par excès.
+\end{exemple}
+
+\begin{remarque}
+Les valeurs approchées par défaut et par excès sont les deux nombres de l'\textbf{encadrement}.\\
+Dans la vie : pour payer $12,40$ € avec des pièces de $1$ €, je donne au moins $13$ € (valeur par excès).
+\end{remarque}
+
+%% ------------------------------------------------------------------
+\section{Arrondir un nombre décimal}
+\comp{6C05-NUM14}{donner un arrondi \hfill \textit{Fiche Ex-6C05-13}}
+
+\begin{definition}
+L'\textbf{arrondi} d'un nombre est la valeur approchée (par défaut ou par excès) la \textbf{plus proche} de ce nombre.
+On écrit $7,38 \approx 7,4$ (« environ égal à »).
 \end{definition}
 
 \begin{propriete}[Arrondir]
@@ -318,8 +337,14 @@ s'il vaut $0$, $1$, $2$, $3$ ou $4$, on garde ; s'il vaut $5$, $6$, $7$, $8$ ou 
 
 \begin{exemple}
 Arrondi de $7,38$ au dixième : le chiffre après les dixièmes est $8$, donc $7,38 \approx 7,4$.\\
-Arrondi de $15,62$ à l'unité : le chiffre des dixièmes est $6$, donc $15,62 \approx 16$.
+Arrondi de $15,62$ à l'unité : le chiffre des dixièmes est $6$, donc $15,62 \approx 16$.\\
+Arrondi de $4,49$ € à l'euro : le chiffre des dixièmes est $4$, donc $4,49 \approx 4$ €.
 \end{exemple}
+
+\begin{remarque}
+Si le chiffre juste après vaut $5$, on augmente : $6,5 \approx 7$ à l'unité.\\
+Attention : $9,96 \approx 10,0$ au dixième (on garde le zéro pour montrer qu'on a arrondi au dixième).
+\end{remarque}
 
 \fi
 \end{document}
