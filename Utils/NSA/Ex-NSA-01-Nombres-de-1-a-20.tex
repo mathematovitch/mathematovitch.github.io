@@ -1,5 +1,5 @@
 %% Élèves NSA (non scolarisés antérieurement) : écrire les nombres de 1 à 20 en lettres,
-%% et traduire des calculs chiffres <-> lettres. Recto : leçon + 2 exercices ; verso : calculs.
+%% et traduire des calculs chiffres <-> lettres. Page 1 : leçon + 2 exercices ; pages 2 à 4 : calculs (4 pages = 2 feuilles recto verso).
 %% Grand, consignes très courtes, réponses dans des cases (jamais de pointillés sauf la leçon).
 \documentclass[12pt]{article}
 
@@ -74,7 +74,7 @@
 \gros{5} & \casex[\lmot]{cinq}    & \gros{13} & \case[\lmot]{treize} \\ \noalign{\vspace{4mm}}
 \gros{8} & \case[\lmot]{huit}     & \gros{19} & \case[\lmot]{dix-neuf} \\ \noalign{\vspace{4mm}}
 \gros{12} & \case[\lmot]{douze}   & \gros{3}  & \case[\lmot]{trois} \\ \noalign{\vspace{4mm}}
-\gros{16} & \case[\lmot]{seize}   &           & \\
+\gros{16} & \case[\lmot]{seize}   & \gros{17} & \case[\lmot]{dix-sept} \\
 \end{tabular}
 \end{exercice}
 
@@ -84,26 +84,52 @@
 \begin{tabular}{@{}r@{\hspace{0.4cm}}l@{\hspace{1.2cm}}r@{\hspace{0.4cm}}l@{\hspace{1.2cm}}r@{\hspace{0.4cm}}l@{}}
 \gros{trois}    & \casex{3}   & \gros{quinze}   & \case{15} & \gros{sept} & \case{7} \\ \noalign{\vspace{4mm}}
 \gros{dix-huit} & \case{18}   & \gros{quatorze} & \case{14} & \gros{six}  & \case{6} \\ \noalign{\vspace{4mm}}
-\gros{vingt}    & \case{20}   &                 &           &             & \\
+\gros{vingt}    & \case{20}   & \gros{onze}     & \case{11} &             & \\
 \end{tabular}
 \end{exercice}
 
 \newpage
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PAGE 2
 \begin{exercice}[2][Calcule. Écris en lettres]
 \vspace{0.4em}
 \calcchiffres{3}{+}{3}{\casex}{6}{trois}{plus}{trois}{six}
-\calcchiffres{12}{+}{5}{\case}{17}{douze}{plus}{cinq}{dix-sept}
-\calcchiffres{15}{\textminus}{6}{\case}{9}{quinze}{moins}{six}{neuf}
-\calcchiffres{2}{\texttimes}{7}{\case}{14}{deux}{fois}{sept}{quatorze}
+\calcchiffres{11}{+}{4}{\case}{15}{onze}{plus}{quatre}{quinze}
+\calcchiffres{9}{+}{8}{\case}{17}{neuf}{plus}{huit}{dix-sept}
+\calcchiffres{14}{\textminus}{3}{\case}{11}{quatorze}{moins}{trois}{onze}
+\calcchiffres{20}{\textminus}{7}{\case}{13}{vingt}{moins}{sept}{treize}
+\calcchiffres{2}{\texttimes}{6}{\case}{12}{deux}{fois}{six}{douze}
+\calcchiffres{4}{\texttimes}{4}{\case}{16}{quatre}{fois}{quatre}{seize}
+\end{exercice}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PAGE 3
+\begin{exercice}[2][Calcule. Écris en chiffres]
+\vspace{0.4em}
+\calclettres{quatre}{plus}{cinq}{\casex}{neuf}{4}{+}{5}{9}
+\calclettres{dix}{plus}{huit}{\case}{dix-huit}{10}{+}{8}{18}
+\calclettres{treize}{plus}{six}{\case}{dix-neuf}{13}{+}{6}{19}
+\calclettres{dix-sept}{moins}{cinq}{\case}{douze}{17}{\textminus}{5}{12}
+\calclettres{seize}{moins}{neuf}{\case}{sept}{16}{\textminus}{9}{7}
+\calclettres{trois}{fois}{cinq}{\case}{quinze}{3}{\texttimes}{5}{15}
+\calclettres{deux}{fois}{dix}{\case}{vingt}{2}{\texttimes}{10}{20}
+\end{exercice}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PAGE 4
+\begin{exercice}[2][Calcule. Écris en lettres]
+\vspace{0.4em}
+\calcchiffres{5}{+}{2}{\casex}{7}{cinq}{plus}{deux}{sept}
+\calcchiffres{12}{+}{7}{\case}{19}{douze}{plus}{sept}{dix-neuf}
+\calcchiffres{18}{\textminus}{5}{\case}{13}{dix-huit}{moins}{cinq}{treize}
+\calcchiffres{2}{\texttimes}{8}{\case}{16}{deux}{fois}{huit}{seize}
 \end{exercice}
 
 \vspace{-0.6em}
 \begin{exercice}[2][Calcule. Écris en chiffres]
 \vspace{0.4em}
-\calclettres{quatre}{plus}{cinq}{\casex}{neuf}{4}{+}{5}{9}
-\calclettres{dix-huit}{moins}{quatre}{\case}{quatorze}{18}{\textminus}{4}{14}
-\calclettres{trois}{fois}{cinq}{\case}{quinze}{3}{\texttimes}{5}{15}
+\calclettres{six}{moins}{deux}{\casex}{quatre}{6}{\textminus}{2}{4}
+\calclettres{dix-neuf}{moins}{cinq}{\case}{quatorze}{19}{\textminus}{5}{14}
+\calclettres{trois}{fois}{quatre}{\case}{douze}{3}{\texttimes}{4}{12}
 \end{exercice}
 }
 
