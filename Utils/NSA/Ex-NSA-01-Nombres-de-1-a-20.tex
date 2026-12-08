@@ -1,0 +1,119 @@
+%% Élèves NSA (non scolarisés antérieurement) : écrire les nombres de 1 à 20 en lettres,
+%% et traduire des calculs chiffres <-> lettres. Recto : leçon + 2 exercices ; verso : calculs.
+%% Grand, consignes très courtes, réponses dans des cases (jamais de pointillés sauf la leçon).
+\documentclass[12pt]{article}
+
+\usepackage{Mathdoc}
+\usepackage{colortbl}
+\usepackage{textcomp}
+\geometry{a4paper,top=1.3cm,bottom=1.6cm}
+
+\renewcommand{\centerhead}{NSA - Les nombres de 1 à 20}
+
+\renewcommand{\baselinestretch}{1} \setlength{\parindent}{0pt}
+
+% Corrigé : la feuille est écrite une seule fois (\feuille), réponses en rouge dans …-Corr.pdf.
+\newif\ifcorrige
+% Case réponse : \case[largeur]{réponse} (vide sur le sujet, rouge sur le corrigé)
+\newcommand{\hcase}{1.3cm}
+\newcommand{\case}[2][1.5cm]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1pt}%
+  \fbox{\parbox[c][\hcase][c]{#1}{\centering\LARGE\strut\ifcorrige\textcolor{red}{#2}\fi}}}}
+% Case de l'exemple : grisée, réponse écrite en noir
+\newcommand{\casex}[2][1.5cm]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1pt}%
+  \fbox{\colorbox{gray!20}{\parbox[c][\hcase][c]{#1}{\centering\LARGE\strut #2}}}}}
+% Largeurs : nombre en chiffres (carré), mot-nombre, opération en lettres
+\newcommand{\lmot}{4.2cm}
+\newcommand{\lop}{2.8cm}
+% Nombre ou calcul donné : en gros
+\newcommand{\gros}[1]{{\LARGE #1}}
+% Signe = entre les cases
+\newcommand{\egal}{\,{\LARGE =}\,}
+
+% Leçon : ligne remplie (1 à 10) et ligne à compléter (11 à 20)
+\newcommand{\lecon}[4]{\gros{\textbf{#1}} & \gros{\textbf{#2}} & \gros{\textbf{#3}} & \gros{\ifcorrige\textcolor{red}{#4}\else\makebox[4.5cm]{\dotfill}\fi} \\}
+
+% Calcul en chiffres -> résultat (carré), puis tout en lettres en dessous
+\newcommand{\calcchiffres}[9]{%
+\gros{#1 \; #2 \; #3 \; =} \ #4{#5} \\[1mm]
+#4[\lmot]{#6} \ #4[\lop]{#7} \ #4[\lmot]{#8} \egal #4[\lmot]{#9}
+\par\vspace{0.35cm}}
+% Calcul en lettres -> résultat en lettres, puis tout en chiffres en dessous
+\newcommand{\calclettres}[9]{%
+\gros{#1 \; #2 \; #3 \; =} \ #4[\lmot]{#5} \\[1mm]
+#4{#6} \ #4{#7} \ #4{#8} \egal #4{#9}
+\par\vspace{0.35cm}}
+
+
+\newcommand{\feuille}{%
+\setcounter{exercice}{0}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% RECTO
+\begin{center}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.3cm}|p{4.7cm}||>{\centering\arraybackslash}p{1.3cm}|p{4.7cm}|}
+\hline
+\lecon{1}{un}{11}{onze}
+\lecon{2}{deux}{12}{douze}
+\lecon{3}{trois}{13}{treize}
+\lecon{4}{quatre}{14}{quatorze}
+\lecon{5}{cinq}{15}{quinze}
+\lecon{6}{six}{16}{seize}
+\lecon{7}{sept}{17}{dix-sept}
+\lecon{8}{huit}{18}{dix-huit}
+\lecon{9}{neuf}{19}{dix-neuf}
+\lecon{10}{dix}{20}{vingt}
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{-0.6em}
+\begin{exercice}[1][Écris en lettres]
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}r@{\hspace{0.4cm}}l@{\hspace{1.6cm}}r@{\hspace{0.4cm}}l@{}}
+\gros{5} & \casex[\lmot]{cinq}    & \gros{13} & \case[\lmot]{treize} \\ \noalign{\vspace{4mm}}
+\gros{8} & \case[\lmot]{huit}     & \gros{19} & \case[\lmot]{dix-neuf} \\ \noalign{\vspace{4mm}}
+\gros{12} & \case[\lmot]{douze}   & \gros{3}  & \case[\lmot]{trois} \\ \noalign{\vspace{4mm}}
+\gros{16} & \case[\lmot]{seize}   &           & \\
+\end{tabular}
+\end{exercice}
+
+\begin{exercice}[1][Écris en chiffres]
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}r@{\hspace{0.4cm}}l@{\hspace{1.2cm}}r@{\hspace{0.4cm}}l@{\hspace{1.2cm}}r@{\hspace{0.4cm}}l@{}}
+\gros{trois}    & \casex{3}   & \gros{quinze}   & \case{15} & \gros{sept} & \case{7} \\ \noalign{\vspace{4mm}}
+\gros{dix-huit} & \case{18}   & \gros{quatorze} & \case{14} & \gros{six}  & \case{6} \\ \noalign{\vspace{4mm}}
+\gros{vingt}    & \case{20}   &                 &           &             & \\
+\end{tabular}
+\end{exercice}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSO
+\begin{exercice}[2][Calcule. Écris en lettres]
+\vspace{0.4em}
+\calcchiffres{3}{+}{3}{\casex}{6}{trois}{plus}{trois}{six}
+\calcchiffres{12}{+}{5}{\case}{17}{douze}{plus}{cinq}{dix-sept}
+\calcchiffres{15}{\textminus}{6}{\case}{9}{quinze}{moins}{six}{neuf}
+\calcchiffres{2}{\texttimes}{7}{\case}{14}{deux}{fois}{sept}{quatorze}
+\end{exercice}
+
+\vspace{-0.6em}
+\begin{exercice}[2][Calcule. Écris en chiffres]
+\vspace{0.4em}
+\calclettres{quatre}{plus}{cinq}{\casex}{neuf}{4}{+}{5}{9}
+\calclettres{dix-huit}{moins}{quatre}{\case}{quatorze}{18}{\textminus}{4}{14}
+\calclettres{trois}{fois}{cinq}{\case}{quinze}{3}{\texttimes}{5}{15}
+\end{exercice}
+}
+
+\begin{document}
+% Sujet seul ; le corrigé (réponses en rouge) se compile avec \aveccorrige défini.
+\ifdefined\aveccorrige\corrigetrue\else\corrigefalse\fi
+\feuille
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
