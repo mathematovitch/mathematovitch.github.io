@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flux RSS</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  body { font-family: Times, "Times New Roman", serif; margin: 0; background: #fff; color: #000; }
+  header { padding: 14px 18px 0; border-bottom: 1px solid #000; }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  h1 small { font-size: 14px; font-weight: normal; color: #555; margin-left: 10px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { font: inherit; font-size: 17px; padding: 4px 16px; cursor: pointer;
+    background: #c0c0c0; border: 2px outset #eee; border-bottom: 0; }
+  nav button.on { background: #fff; border: 1px solid #000; border-bottom: 1px solid #fff;
+    margin-bottom: -1px; font-weight: bold; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px; padding: 18px; }
+  section { border: 1px solid #000; }
+  section h2 { font-size: 17px; margin: 0; padding: 5px 8px; background: #23255f; }
+  section h2 a { color: #fff; text-decoration: none; }
+  section h2 a:hover { text-decoration: underline; }
+  section h2 span { float: right; color: #ccc; font-weight: normal; font-size: 13px; padding-top: 2px; }
+  ol { list-style: none; margin: 0; padding: 4px 0; }
+  li { padding: 3px 8px; line-height: 1.25; display: flex; gap: 8px; }
+  li:hover { background: #ffffcc; }
+  li time { color: #555; font-size: 13px; font-family: monospace; flex: none; padding-top: 2px; width: 3.2em; }
+  li.new time { color: #e8590c; font-weight: bold; }
+  a { color: #0000ee; }
+  a:visited { color: #551a8b; }
+  .err { color: #a00; padding: 8px; font-style: italic; }
+  footer { padding: 0 18px 18px; color: #555; font-size: 14px; }
+  @media (max-width: 420px) { main { grid-template-columns: 1fr; padding: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flux RSS <small id="maj"></small></h1>
+  <nav id="tabs"></nav>
+</header>
+<main id="feeds"><p>Chargement…</p></main>
+<footer>Titres seulement, liens vers les sites d'origine. Flux relevés automatiquement
+(<a href="https://github.com/mathematovitch/mathematovitch.github.io/blob/main/rss/fetch_feeds.py">liste des flux</a>).</footer>
+<script>
+const SOURCES = [
+  "https://raw.githubusercontent.com/mathematovitch/mathematovitch.github.io/rss-data/feeds.json",
+  "feeds.json",  // aperçu local : python3 fetch_feeds.py && python3 -m http.server
+];
+const KEY = "rss-onglet";
+let data = null;
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+function when(iso) {
+  if (!iso) return "";
+  const d = new Date(iso), now = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return d.toDateString() === now.toDateString()
+    ? `${p(d.getHours())}:${p(d.getMinutes())}`
+    : `${p(d.getDate())}/${p(d.getMonth() + 1)}`;
+}
+
+function current() {
+  const h = slug(decodeURIComponent(location.hash.slice(1)));
+  const names = data.tabs.map(t => slug(t.name));
+  if (names.includes(h)) return h;
+  const s = localStorage.getItem(KEY);
+  return names.includes(s) ? s : names[0];
+}
+
+function render() {
+  const cur = current();
+  localStorage.setItem(KEY, cur);
+  document.getElementById("tabs").innerHTML = data.tabs.map(t =>
+    `<button class="${slug(t.name) === cur ? "on" : ""}" data-t="${slug(t.name)}">${esc(t.name)}</button>`).join("");
+  const tab = data.tabs.find(t => slug(t.name) === cur);
+  const hour = Date.now() - 3600e3;
+  document.getElementById("feeds").innerHTML = tab.feeds.map(f => `
+    <section>
+      <h2><a href="${esc(f.site)}" target="_blank" rel="noopener">${esc(f.name)}</a><span>${f.items.length}</span></h2>
+      ${f.items.length ? `<ol>${f.items.map(i => `
+        <li class="${i.d && new Date(i.d) > hour ? "new" : ""}"><time>${when(i.d)}</time>
+        <a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a></li>`).join("")}</ol>`
+        : `<p class="err">Flux indisponible${f.error ? " (" + esc(f.error) + ")" : ""}.</p>`}
+    </section>`).join("");
+  const m = Math.round((Date.now() - new Date(data.updated)) / 60e3);
+  document.getElementById("maj").textContent =
+    `relevé ${m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : "le " + new Date(data.updated).toLocaleString("fr-FR")}`;
+}
+
+async function load() {
+  for (const url of SOURCES) {
+    try {
+      const r = await fetch(url + "?t=" + Math.floor(Date.now() / 60e3), {cache: "no-store"});
+      if (r.ok) { data = await r.json(); render(); return; }
+    } catch (e) { /* source suivante */ }
+  }
+  if (!data) document.getElementById("feeds").innerHTML = `<p class="err">Impossible de charger les flux.</p>`;
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) { location.hash = b.dataset.t; }
+});
+addEventListener("hashchange", () => data && render());
+load();
+setInterval(load, 5 * 60e3);
+</script>
+</body>
+</html>
