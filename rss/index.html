@@ -48,6 +48,12 @@
   li a:visited { color: var(--vis); }
   li a:hover { text-decoration: underline; text-underline-offset: 3px; }
   li a.c, li a.c:visited { color: var(--mut); font-size: 12px; margin-left: 6px; white-space: nowrap; }
+  li.lu a:first-child, li.lu a:first-child:visited { color: var(--mut); }
+  li.lu time::after { content: " ✓"; }
+  li .src { color: var(--mut); font-size: 12px; margin-left: 8px; white-space: nowrap; }
+  h3 { font-size: 13px; font-weight: 600; color: var(--mut); text-transform: uppercase;
+    letter-spacing: .1em; margin: 22px 0 6px; }
+  .hist ol { padding-left: 0; }
   .err { color: var(--mut); font-style: italic; padding: 0 0 14px 2em; margin: 0; }
   footer { max-width: 860px; margin: 0 auto; padding: 0 20px 28px; color: var(--mut); font-size: 12px; }
   footer a { color: var(--mut); }
@@ -62,7 +68,7 @@
   <span id="maj"></span>
 </div></header>
 <main>
-  <div class="tools"><button id="all">tout déplier</button></div>
+  <div class="tools"><button id="all">tout déplier</button><button id="clear" hidden>effacer l'historique</button></div>
   <div id="feeds">Chargement…</div>
 </main>
 <footer>Titres seulement, liens vers les sites d'origine
@@ -75,6 +81,15 @@ const SOURCES = [
 const KEY = "rss-onglet", OPEN = "rss-ouverts";
 let data = null;
 const opened = new Set(JSON.parse(localStorage.getItem(OPEN) || "[]"));
+// Historique des articles cliqués : propre à cet appareil (localStorage), plus récent en tête.
+// Format prévu pour une future synchro par pseudo : [{u, t, s, at}] (lien, titre, source, ISO du clic).
+const HIST = "rss-historique", HMAX = 1000, HTAB = "historique";
+let hist = JSON.parse(localStorage.getItem(HIST) || "[]");
+const read = () => new Set(hist.map(h => h.u));
+function remember(u, t, s) {
+  hist = [{u, t, s, at: new Date().toISOString()}, ...hist.filter(h => h.u !== u)].slice(0, HMAX);
+  localStorage.setItem(HIST, JSON.stringify(hist));
+}
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -90,7 +105,7 @@ function when(iso) {
 
 function current() {
   const h = slug(decodeURIComponent(location.hash.slice(1)));
-  const names = data.tabs.map(t => slug(t.name));
+  const names = [...data.tabs.map(t => slug(t.name)), HTAB];
   if (names.includes(h)) return h;
   const s = localStorage.getItem(KEY);
   return names.includes(s) ? s : names[0];
@@ -100,7 +115,12 @@ function render() {
   const cur = current();
   localStorage.setItem(KEY, cur);
   document.getElementById("tabs").innerHTML = data.tabs.map(t =>
-    `<button class="${slug(t.name) === cur ? "on" : ""}" data-t="${slug(t.name)}">${esc(t.name)}</button>`).join("");
+    `<button class="${slug(t.name) === cur ? "on" : ""}" data-t="${slug(t.name)}">${esc(t.name)}</button>`).join("")
+    + `<button class="${cur === HTAB ? "on" : ""}" data-t="${HTAB}">Historique</button>`;
+  document.getElementById("all").hidden = cur === HTAB;
+  document.getElementById("clear").hidden = cur !== HTAB;
+  if (cur === HTAB) { renderHist(); updated(); return; }
+  const lus = read();
   const tab = data.tabs.find(t => slug(t.name) === cur);
   const hour = Date.now() - 3600e3;
   document.getElementById("feeds").innerHTML = tab.feeds.map(f => {
@@ -112,15 +132,35 @@ function render() {
         <a href="${esc(f.site)}" target="_blank" rel="noopener">site</a>
         <span class="meta ${last && new Date(last) > hour ? "new" : ""}">${meta}</span></summary>
       ${f.items.length ? `<ol>${f.items.map(i => `
-        <li class="${i.d && new Date(i.d) > hour ? "new" : ""}"><time>${when(i.d)}</time>
-        <span><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.c ? `<a class="c" href="${esc(i.c)}" target="_blank" rel="noopener">discuss</a>` : ""}</span></li>`).join("")}</ol>`
+        <li class="${i.d && new Date(i.d) > hour ? "new" : ""} ${lus.has(i.u) ? "lu" : ""}"><time>${when(i.d)}</time>
+        <span><a data-s="${esc(f.name)}" href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.c ? `<a class="c" href="${esc(i.c)}" target="_blank" rel="noopener">discuss</a>` : ""}</span></li>`).join("")}</ol>`
         : `<p class="err">Flux indisponible${f.error ? " (" + esc(f.error) + ")" : ""}.</p>`}
     </details>`;
   }).join("");
   syncAll();
+  updated();
+}
+
+function updated() {
   const m = Math.round((Date.now() - new Date(data.updated)) / 60e3);
   document.getElementById("maj").textContent =
     `relevé ${m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : "le " + new Date(data.updated).toLocaleString("fr-FR", {dateStyle: "short", timeStyle: "short"})}`;
+}
+
+function renderHist() {
+  const el = document.getElementById("feeds");
+  if (!hist.length) { el.innerHTML = `<p class="err" style="padding:20px 0">Aucun article cliqué pour l'instant (historique propre à cet appareil).</p>`; return; }
+  const day = iso => { const d = new Date(iso), t = new Date(), y = new Date(Date.now() - 864e5);
+    return d.toDateString() === t.toDateString() ? "Aujourd'hui" : d.toDateString() === y.toDateString() ? "Hier"
+      : d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"}); };
+  let html = "", prev = "";
+  for (const h of hist) {
+    const k = day(h.at);
+    if (k !== prev) { html += `${prev ? "</ol>" : ""}<h3>${esc(k)}</h3><ol>`; prev = k; }
+    const d = new Date(h.at);
+    html += `<li><time>${p2(d.getHours())}:${p2(d.getMinutes())}</time><span><a data-s="${esc(h.s)}" href="${esc(h.u)}" target="_blank" rel="noopener">${esc(h.t)}</a><span class="src">${esc(h.s)}</span></span></li>`;
+  }
+  el.innerHTML = `<div class="hist">${html}</ol></div>`;
 }
 
 function save() { localStorage.setItem(OPEN, JSON.stringify([...opened])); }
@@ -143,6 +183,21 @@ document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (b) location.hash = b.dataset.t;
 });
+// Clic (gauche ou molette) sur un titre d'article → historique.
+function onOpen(e) {
+  const a = e.target.closest("a[data-s]");
+  if (!a || (e.type === "auxclick" && e.button !== 1)) return;
+  remember(a.getAttribute("href"), a.textContent, a.dataset.s);
+  const li = a.closest("li");
+  if (li && current() !== HTAB) li.classList.add("lu");
+}
+document.getElementById("feeds").addEventListener("click", onOpen);
+document.getElementById("feeds").addEventListener("auxclick", onOpen);
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("Effacer tout l'historique de cet appareil ?")) return;
+  hist = []; localStorage.removeItem(HIST); render();
+});
+addEventListener("storage", e => { if (e.key === HIST) { hist = JSON.parse(e.newValue || "[]"); data && render(); } });
 document.getElementById("feeds").addEventListener("toggle", e => {
   const d = e.target;
   d.open ? opened.add(d.dataset.id) : opened.delete(d.dataset.id);
