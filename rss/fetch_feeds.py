@@ -112,7 +112,13 @@ def fetch(job):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=20) as r:
-            root = ET.fromstring(r.read())
+            raw = r.read()
+        # certains sites (Grand Continent) ajoutent des déchets après </rss>
+        for end in (b"</rss>", b"</feed>", b"</rdf:RDF>"):
+            if end in raw:
+                raw = raw[: raw.rindex(end) + len(end)]
+                break
+        root = ET.fromstring(raw)
         nodes = [e for e in root.iter() if local(e.tag) in ("item", "entry")]
         for e in nodes:
             title = re.sub(r"\s+", " ", text(e, "title"))
