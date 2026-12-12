@@ -1,4 +1,4 @@
-# Recharge les flux de /rss toutes les 20 min et publie feeds.json sur la
+# Recharge les flux de /rss toutes les 5 min et publie feeds.json sur la
 # branche rss-data (un seul commit, réécrit à chaque fois : l'historique de
 # main reste propre et le dépôt ne grossit pas). Lu par rss/index.html via
 # raw.githubusercontent.com.
@@ -6,7 +6,7 @@ name: Flux RSS
 
 on:
   schedule:
-    - cron: "*/20 * * * *"   # UTC ; GitHub peut retarder de quelques minutes
+    - cron: "*/5 * * * *"   # UTC ; GitHub peut retarder de quelques minutes
   workflow_dispatch:          # bouton « Run workflow » dans l'onglet Actions
 
 permissions:

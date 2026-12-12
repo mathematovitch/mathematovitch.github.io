@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Récupère les flux RSS de /rss et écrit feeds.json (onglets → flux → titres).
 
-Lancé par la GitHub Action .github/workflows/rss.yml toutes les 20 min ; le JSON est poussé sur
+Lancé par la GitHub Action .github/workflows/rss.yml toutes les 5 min ; le JSON est poussé sur
 la branche `rss-data` (pas sur main) et lu par rss/index.html via
 raw.githubusercontent.com. Les sites d'actu n'envoient pas d'en-tête CORS :
 le navigateur ne peut pas lire leurs flux directement, d'où ce relais.
