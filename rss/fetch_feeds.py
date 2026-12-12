@@ -8,6 +8,7 @@ le navigateur ne peut pas lire leurs flux directement, d'où ce relais.
 
 Pour ajouter un flux : une ligne dans TABS. Usage : fetch_feeds.py [sortie.json]
 """
+import html
 import json
 import re
 import sys
@@ -24,11 +25,27 @@ TABS = [
     ("Actu", [
         ("France Info", "https://www.francetvinfo.fr", "https://www.francetvinfo.fr/titres.rss", ""),
         ("Le Monde", "https://www.lemonde.fr", "https://www.lemonde.fr/rss/une.xml", ""),
+        ("Mediapart", "https://www.mediapart.fr", "https://www.mediapart.fr/articles/feed", ""),
         ("Libération", "https://www.liberation.fr", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml", ""),
+        ("Le Figaro", "https://www.lefigaro.fr", "https://www.lefigaro.fr/rss/figaro_actualites.xml", ""),
         ("Courrier international", "https://www.courrierinternational.com", "https://www.courrierinternational.com/feed/all/rss.xml", ""),
         ("New York Times", "https://www.nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", ""),
+        ("BBC News", "https://www.bbc.com/news", "https://feeds.bbci.co.uk/news/world/rss.xml", ""),
+        # le flux du Guardian refuse les requêtes automatiques : on passe par Google Actualités
+        ("The Guardian", "https://www.theguardian.com/international",
+         "https://news.google.com/rss/search?q=site:theguardian.com/world&hl=en-GB&gl=GB&ceid=GB:en",
+         " - The Guardian"),
         ("Le Monde diplomatique", "https://www.monde-diplomatique.fr", "https://www.monde-diplomatique.fr/rss/", ""),
         ("Le Grand Continent", "https://legrandcontinent.eu/fr/", "https://legrandcontinent.eu/fr/feed/", ""),
+    ]),
+    ("Éducation", [
+        ("Le Café pédagogique", "https://www.cafepedagogique.net", "https://www.cafepedagogique.net/feed/", ""),
+        ("Le Monde Éducation", "https://www.lemonde.fr/education/", "https://www.lemonde.fr/education/rss_full.xml", ""),
+        ("ToutEduc", "https://www.touteduc.fr",
+         "https://news.google.com/rss/search?q=site:touteduc.fr&hl=fr&gl=FR&ceid=FR:fr", " - ToutEduc"),
+        ("VousNousIls", "https://www.vousnousils.fr", "https://www.vousnousils.fr/feed", ""),
+        ("OZP (éducation prioritaire)", "https://www.ozp.fr", "https://www.ozp.fr/spip.php?page=backend", ""),
+        ("SNES-FSU", "https://www.snes.edu", "https://www.snes.edu/feed/", ""),
     ]),
     ("Culture", [
         ("Allociné", "https://www.allocine.fr", "https://www.allocine.fr/rss/news.xml", ""),
@@ -36,18 +53,29 @@ TABS = [
          "https://news.google.com/rss/search?q=site:lesinrocks.com&hl=fr&gl=FR&ceid=FR:fr",
          " - Les Inrockuptibles"),
         ("Télérama", "https://www.telerama.fr", "https://www.telerama.fr/rss/une.xml", ""),
+        ("Shangols", "https://shangols.canalblog.com", "https://shangols.canalblog.com/rss.xml", ""),
         ("Le Monde Culture", "https://www.lemonde.fr/culture/", "https://www.lemonde.fr/culture/rss_full.xml", ""),
-        ("France Culture", "https://www.radiofrance.fr/franceculture", "https://www.radiofrance.fr/franceculture/rss", ""),
         ("Écran Large", "https://www.ecranlarge.com", "https://www.ecranlarge.com/rss", ""),
+        ("Pitchfork", "https://pitchfork.com", "https://pitchfork.com/rss/news/", ""),
+        ("The Quietus", "https://thequietus.com", "https://thequietus.com/feed/", ""),
+        ("Gonzaï", "https://gonzai.com", "https://gonzai.com/feed/", ""),
+    ]),
+    ("Radio", [
+        ("France Culture", "https://www.radiofrance.fr/franceculture", "https://www.radiofrance.fr/franceculture/rss", ""),
+        ("France Inter", "https://www.radiofrance.fr/franceinter", "https://www.radiofrance.fr/franceinter/rss", ""),
+        ("France Musique", "https://www.radiofrance.fr/francemusique", "https://www.radiofrance.fr/francemusique/rss", ""),
     ]),
     ("Numérique", [
         ("Korben", "https://korben.info", "https://korben.info/feed", ""),
-        ("Numerama", "https://www.numerama.com", "https://www.numerama.com/feed/", ""),
         ("Next", "https://next.ink", "https://next.ink/feed/", ""),
-        ("Les Numériques", "https://www.lesnumeriques.com", "https://www.lesnumeriques.com/rss.xml", ""),
-        ("Clubic", "https://www.clubic.com", "https://www.clubic.com/feed/news.rss", ""),
-        ("Journal du Geek", "https://www.journaldugeek.com", "https://www.journaldugeek.com/feed/", ""),
-        ("01net", "https://www.01net.com", "https://www.01net.com/actualites/feed/", ""),
+        ("Numerama", "https://www.numerama.com", "https://www.numerama.com/feed/", ""),
+        ("LinuxFr.org", "https://linuxfr.org", "https://linuxfr.org/news.atom", ""),
+        ("Framablog", "https://framablog.org", "https://framablog.org/feed/", ""),
+        ("Presse-citron", "https://www.presse-citron.net", "https://www.presse-citron.net/feed/", ""),
+        ("Frandroid", "https://www.frandroid.com", "https://www.frandroid.com/feed", ""),
+        ("Ars Technica", "https://arstechnica.com", "https://feeds.arstechnica.com/arstechnica/index", ""),
+        ("The Verge", "https://www.theverge.com", "https://www.theverge.com/rss/index.xml", ""),
+        ("Simon Willison", "https://simonwillison.net", "https://simonwillison.net/atom/entries/", ""),
     ]),
     ("Jeux vidéo", [
         ("Gamekult", "https://www.gamekult.com", "https://www.gamekult.com/feed.xml", ""),
@@ -61,6 +89,7 @@ TABS = [
     ]),
     ("Hacker News", [
         ("Front page", "https://news.ycombinator.com", "https://news.ycombinator.com/rss", ""),
+        ("Lobsters", "https://lobste.rs", "https://lobste.rs/rss", ""),
         ("Best", "https://news.ycombinator.com/best", "https://hnrss.org/best", ""),
         ("Newest (100+ pts)", "https://news.ycombinator.com/newest", "https://hnrss.org/newest?points=100", ""),
         ("Ask HN", "https://news.ycombinator.com/ask", "https://hnrss.org/ask", ""),
@@ -121,7 +150,7 @@ def fetch(job):
         root = ET.fromstring(raw)
         nodes = [e for e in root.iter() if local(e.tag) in ("item", "entry")]
         for e in nodes:
-            title = re.sub(r"\s+", " ", text(e, "title"))
+            title = re.sub(r"\s+", " ", html.unescape(text(e, "title")))
             if suffix and title.endswith(suffix):
                 title = title[: -len(suffix)]
             link = text(e, "link")
