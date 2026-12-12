@@ -5,31 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0e10">
 <title>Flux RSS</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0e0e10">
 <style>
-  :root { --bg:#0e0e10; --fg:#d8d8dc; --mut:#6c6c74; --line:#1f1f24; --vis:#808088; --acc:#ff8a3d; }
+  :root { --bg:#0e0e10; --fg:#d8d8dc; --hi:#fff; --mut:#6c6c74; --line:#1f1f24; --vis:#808088; --acc:#ff8a3d; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   header { position: sticky; top: 0; z-index: 1; background: rgba(14,14,16,.92);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-    display: flex; align-items: baseline; gap: 28px; padding: 14px 24px 0; flex-wrap: wrap; }
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: baseline; gap: 28px; padding: 14px 20px 0; flex-wrap: wrap;
+    max-width: 860px; margin: 0 auto; }
   h1 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: .02em; }
   nav { display: flex; gap: 22px; flex-wrap: wrap; flex: 1; }
   nav button { all: unset; cursor: pointer; color: var(--mut); padding: 0 0 12px;
-    border-bottom: 2px solid transparent; }
+    border-bottom: 2px solid transparent; white-space: nowrap; }
   nav button:hover { color: var(--fg); }
-  nav button.on { color: var(--fg); border-color: var(--acc); }
+  nav button.on { color: var(--hi); border-color: var(--acc); }
   #maj { color: var(--mut); font-size: 12px; }
-  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 40px 36px; padding: 28px 24px; max-width: 1800px; margin: 0 auto; }
-  section h2 { margin: 0 0 8px; font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: .12em; display: flex; justify-content: space-between; }
-  section h2 a, section h2 a:visited { color: var(--mut); text-decoration: none; }
-  section h2 a:hover { color: var(--fg); }
-  ol { list-style: none; margin: 0; padding: 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 12px 20px 28px; }
+  .tools { text-align: right; padding: 4px 0 8px; }
+  .tools button { all: unset; cursor: pointer; color: var(--mut); font-size: 12px; }
+  .tools button:hover { color: var(--fg); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px;
+    padding: 14px 4px; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; color: var(--mut); width: 1em; flex: none; transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); color: var(--acc); }
+  summary b { font-size: 20px; font-weight: 650; color: var(--hi); letter-spacing: -.01em; }
+  summary .meta { margin-left: auto; color: var(--mut); font: 12px ui-monospace, Menlo, monospace; white-space: nowrap; }
+  summary .meta.new { color: var(--acc); }
+  summary a { color: var(--mut); font-size: 12px; text-decoration: none; }
+  summary a:hover { color: var(--fg); text-decoration: underline; }
+  summary:hover b { color: var(--acc); }
+  ol { list-style: none; margin: 0; padding: 0 0 14px 2em; }
   li { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
   li time { flex: none; width: 2.9em; color: var(--mut); font: 12px/1.9 ui-monospace, Menlo, monospace; }
   li.new time { color: var(--acc); }
@@ -37,39 +48,44 @@
   li a:visited { color: var(--vis); }
   li a:hover { text-decoration: underline; text-underline-offset: 3px; }
   li a.c, li a.c:visited { color: var(--mut); font-size: 12px; margin-left: 6px; white-space: nowrap; }
-  .err { color: var(--mut); font-style: italic; }
-  footer { padding: 0 24px 28px; color: var(--mut); font-size: 12px; max-width: 1800px; margin: 0 auto; }
+  .err { color: var(--mut); font-style: italic; padding: 0 0 14px 2em; margin: 0; }
+  footer { max-width: 860px; margin: 0 auto; padding: 0 20px 28px; color: var(--mut); font-size: 12px; }
   footer a { color: var(--mut); }
-  @media (max-width: 500px) { header, main { padding-left: 14px; padding-right: 14px; } nav { gap: 16px; } }
+  @media (max-width: 500px) { .bar, main, footer { padding-left: 12px; padding-right: 12px; }
+    nav { gap: 16px; } summary b { font-size: 18px; } ol, .err { padding-left: 1.2em; } }
 </style>
 </head>
 <body>
-<header>
+<header><div class="bar">
   <h1>RSS</h1>
   <nav id="tabs"></nav>
   <span id="maj"></span>
-</header>
-<main id="feeds"><p>Chargement…</p></main>
-<footer>Titres seulement, liens vers les sites d'origine. Flux relevés automatiquement
+</div></header>
+<main>
+  <div class="tools"><button id="all">tout déplier</button></div>
+  <div id="feeds">Chargement…</div>
+</main>
+<footer>Titres seulement, liens vers les sites d'origine
 (<a href="https://github.com/mathematovitch/mathematovitch.github.io/blob/main/rss/fetch_feeds.py">liste des flux</a>).</footer>
 <script>
 const SOURCES = [
   "https://raw.githubusercontent.com/mathematovitch/mathematovitch.github.io/rss-data/feeds.json",
-  "feeds.json",  // aperçu local : python3 fetch_feeds.py && python3 -m http.server
+  "feeds.json",  // instantané sur main / aperçu local
 ];
-const KEY = "rss-onglet";
+const KEY = "rss-onglet", OPEN = "rss-ouverts";
 let data = null;
+const opened = new Set(JSON.parse(localStorage.getItem(OPEN) || "[]"));
 
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const p2 = n => String(n).padStart(2, "0");
 
 function when(iso) {
   if (!iso) return "";
-  const d = new Date(iso), now = new Date();
-  const p = n => String(n).padStart(2, "0");
-  return d.toDateString() === now.toDateString()
-    ? `${p(d.getHours())}:${p(d.getMinutes())}`
-    : `${p(d.getDate())}/${p(d.getMonth() + 1)}`;
+  const d = new Date(iso);
+  return d.toDateString() === new Date().toDateString()
+    ? `${p2(d.getHours())}:${p2(d.getMinutes())}`
+    : `${p2(d.getDate())}/${p2(d.getMonth() + 1)}`;
 }
 
 function current() {
@@ -87,17 +103,30 @@ function render() {
     `<button class="${slug(t.name) === cur ? "on" : ""}" data-t="${slug(t.name)}">${esc(t.name)}</button>`).join("");
   const tab = data.tabs.find(t => slug(t.name) === cur);
   const hour = Date.now() - 3600e3;
-  document.getElementById("feeds").innerHTML = tab.feeds.map(f => `
-    <section>
-      <h2><a href="${esc(f.site)}" target="_blank" rel="noopener">${esc(f.name)}</a></h2>
+  document.getElementById("feeds").innerHTML = tab.feeds.map(f => {
+    const id = cur + "/" + slug(f.name);
+    const last = f.items.map(i => i.d).filter(Boolean).sort().pop();
+    const meta = f.items.length ? `${last ? "dernier " + when(last) + " · " : ""}${f.items.length}` : "indisponible";
+    return `<details data-id="${esc(id)}" ${opened.has(id) ? "open" : ""}>
+      <summary><b>${esc(f.name)}</b>
+        <a href="${esc(f.site)}" target="_blank" rel="noopener">site</a>
+        <span class="meta ${last && new Date(last) > hour ? "new" : ""}">${meta}</span></summary>
       ${f.items.length ? `<ol>${f.items.map(i => `
         <li class="${i.d && new Date(i.d) > hour ? "new" : ""}"><time>${when(i.d)}</time>
         <span><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.c ? `<a class="c" href="${esc(i.c)}" target="_blank" rel="noopener">discuss</a>` : ""}</span></li>`).join("")}</ol>`
         : `<p class="err">Flux indisponible${f.error ? " (" + esc(f.error) + ")" : ""}.</p>`}
-    </section>`).join("");
+    </details>`;
+  }).join("");
+  syncAll();
   const m = Math.round((Date.now() - new Date(data.updated)) / 60e3);
   document.getElementById("maj").textContent =
-    `relevé ${m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : "le " + new Date(data.updated).toLocaleString("fr-FR")}`;
+    `relevé ${m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : "le " + new Date(data.updated).toLocaleString("fr-FR", {dateStyle: "short", timeStyle: "short"})}`;
+}
+
+function save() { localStorage.setItem(OPEN, JSON.stringify([...opened])); }
+function syncAll() {
+  const ds = [...document.querySelectorAll("#feeds details")];
+  document.getElementById("all").textContent = ds.length && ds.every(d => d.open) ? "tout replier" : "tout déplier";
 }
 
 async function load() {
@@ -112,7 +141,18 @@ async function load() {
 
 document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest("button");
-  if (b) { location.hash = b.dataset.t; }
+  if (b) location.hash = b.dataset.t;
+});
+document.getElementById("feeds").addEventListener("toggle", e => {
+  const d = e.target;
+  d.open ? opened.add(d.dataset.id) : opened.delete(d.dataset.id);
+  save(); syncAll();
+}, true);
+document.getElementById("all").addEventListener("click", () => {
+  const ds = [...document.querySelectorAll("#feeds details")];
+  const open = !ds.every(d => d.open);
+  ds.forEach(d => { d.open = open; open ? opened.add(d.dataset.id) : opened.delete(d.dataset.id); });
+  save(); syncAll();
 });
 addEventListener("hashchange", () => data && render());
 load();
