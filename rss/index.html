@@ -48,8 +48,6 @@
   li a:visited { color: var(--vis); }
   li a:hover { text-decoration: underline; text-underline-offset: 3px; }
   li a.c, li a.c:visited { color: var(--mut); font-size: 12px; margin-left: 6px; white-space: nowrap; }
-  li.lu a:first-child, li.lu a:first-child:visited { color: var(--mut); }
-  li.lu time::after { content: " ✓"; }
   li .src { color: var(--mut); font-size: 12px; margin-left: 8px; white-space: nowrap; }
   h3 { font-size: 13px; font-weight: 600; color: var(--mut); text-transform: uppercase;
     letter-spacing: .1em; margin: 22px 0 6px; }
@@ -85,7 +83,6 @@ const opened = new Set(JSON.parse(localStorage.getItem(OPEN) || "[]"));
 // Format prévu pour une future synchro par pseudo : [{u, t, s, at}] (lien, titre, source, ISO du clic).
 const HIST = "rss-historique", HMAX = 1000, HTAB = "historique";
 let hist = JSON.parse(localStorage.getItem(HIST) || "[]");
-const read = () => new Set(hist.map(h => h.u));
 function remember(u, t, s) {
   hist = [{u, t, s, at: new Date().toISOString()}, ...hist.filter(h => h.u !== u)].slice(0, HMAX);
   localStorage.setItem(HIST, JSON.stringify(hist));
@@ -120,7 +117,6 @@ function render() {
   document.getElementById("all").hidden = cur === HTAB;
   document.getElementById("clear").hidden = cur !== HTAB;
   if (cur === HTAB) { renderHist(); updated(); return; }
-  const lus = read();
   const tab = data.tabs.find(t => slug(t.name) === cur);
   const hour = Date.now() - 3600e3;
   document.getElementById("feeds").innerHTML = tab.feeds.map(f => {
@@ -132,7 +128,7 @@ function render() {
         <a href="${esc(f.site)}" target="_blank" rel="noopener">site</a>
         <span class="meta ${last && new Date(last) > hour ? "new" : ""}">${meta}</span></summary>
       ${f.items.length ? `<ol>${f.items.map(i => `
-        <li class="${i.d && new Date(i.d) > hour ? "new" : ""} ${lus.has(i.u) ? "lu" : ""}"><time>${when(i.d)}</time>
+        <li class="${i.d && new Date(i.d) > hour ? "new" : ""}"><time>${when(i.d)}</time>
         <span><a data-s="${esc(f.name)}" href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.c ? `<a class="c" href="${esc(i.c)}" target="_blank" rel="noopener">discuss</a>` : ""}</span></li>`).join("")}</ol>`
         : `<p class="err">Flux indisponible${f.error ? " (" + esc(f.error) + ")" : ""}.</p>`}
     </details>`;
@@ -188,8 +184,6 @@ function onOpen(e) {
   const a = e.target.closest("a[data-s]");
   if (!a || (e.type === "auxclick" && e.button !== 1)) return;
   remember(a.getAttribute("href"), a.textContent, a.dataset.s);
-  const li = a.closest("li");
-  if (li && current() !== HTAB) li.classList.add("lu");
 }
 document.getElementById("feeds").addEventListener("click", onOpen);
 document.getElementById("feeds").addEventListener("auxclick", onOpen);
