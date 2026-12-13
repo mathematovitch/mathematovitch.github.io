@@ -46,7 +46,9 @@
   summary::before { content: "▸"; color: var(--mut); width: 1em; flex: none; transition: transform .15s; }
   details[open] > summary::before { transform: rotate(90deg); color: var(--acc); }
   summary b { font-size: 20px; font-weight: 650; color: var(--hi); letter-spacing: -.01em; }
-  summary .meta { margin-left: auto; color: var(--mut); font: 12px ui-monospace, Menlo, monospace; white-space: nowrap; }
+  summary .nm { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+  summary .sub { margin-left: auto; display: flex; align-items: baseline; gap: 12px; flex: none; }
+  summary .meta { color: var(--mut); font: 12px ui-monospace, Menlo, monospace; white-space: nowrap; }
   summary .meta.new { color: var(--acc); }
   summary a { color: var(--mut); font-size: 12px; text-decoration: none; }
   summary a:hover { color: var(--fg); text-decoration: underline; }
@@ -66,8 +68,25 @@
   .err { color: var(--mut); font-style: italic; padding: 0 0 14px 2em; margin: 0; }
   footer { max-width: 860px; margin: 0 auto; padding: 0 20px 28px; color: var(--mut); font-size: 12px; }
   footer a { color: var(--mut); }
-  @media (max-width: 500px) { .bar, main, footer { padding-left: 12px; padding-right: 12px; }
-    nav { gap: 16px; } summary b { font-size: 18px; } ol, .err { padding-left: 1.2em; } }
+  /* Mobile : onglets sur une ligne qui défile, nom de la source au-dessus de ses infos */
+  @media (max-width: 640px) {
+    .bar { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; padding: 10px 0 0; }
+    h1 { padding-left: 14px; }
+    #maj { text-align: right; padding-right: 14px; }
+    nav { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; gap: 20px;
+      padding: 10px 14px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { padding-bottom: 10px; font-size: 15px; }
+    main, footer { padding-left: 14px; padding-right: 14px; }
+    main { padding-top: 4px; }
+    summary { padding: 12px 0; gap: 8px; }
+    summary .nm { display: block; }
+    summary b { display: block; font-size: 18px; line-height: 1.25; }
+    summary .sub { margin: 3px 0 0; gap: 14px; }
+    ol, .err { padding-left: 0; }
+    li { gap: 10px; padding: 8px 0; }
+    li time { width: 2.7em; }
+  }
 </style>
 </head>
 <body>
@@ -140,9 +159,9 @@ function render() {
     const last = f.items.map(i => i.d).filter(Boolean).sort().pop();
     const meta = f.items.length ? `${last ? "dernier " + when(last) + " · " : ""}${f.items.length}` : "indisponible";
     return `<details data-id="${esc(id)}" ${opened.has(id) ? "open" : ""}>
-      <summary><b>${esc(f.name)}</b>
-        <a href="${esc(f.site)}" target="_blank" rel="noopener">site</a>
-        <span class="meta ${last && new Date(last) > hour ? "new" : ""}">${meta}</span></summary>
+      <summary><span class="nm"><b>${esc(f.name)}</b><span class="sub">
+        <span class="meta ${last && new Date(last) > hour ? "new" : ""}">${meta}</span>
+        <a href="${esc(f.site)}" target="_blank" rel="noopener">site</a></span></span></summary>
       ${f.items.length ? `<ol>${f.items.map(i => `
         <li class="${i.d && new Date(i.d) > hour ? "new" : ""}"><time>${when(i.d)}</time>
         <span><a data-s="${esc(f.name)}" href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.c ? `<a class="c" href="${esc(i.c)}" target="_blank" rel="noopener">discuss</a>` : ""}</span></li>`).join("")}</ol>`
@@ -151,6 +170,7 @@ function render() {
   }).join("");
   syncAll();
   updated();
+  document.querySelector("nav button.on")?.scrollIntoView({inline: "center", block: "nearest"});
 }
 
 function updated() {
