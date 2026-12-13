@@ -21,13 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: rss
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Récupérer les flux
         run: python3 rss/fetch_feeds.py "$RUNNER_TEMP/feeds.json"

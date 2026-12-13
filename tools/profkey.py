@@ -6,6 +6,8 @@ mot de passe saisi (assets/prof.js).
 Usage : python3 tools/profkey.py init      crée la clé et choisit le mot de passe
         python3 tools/profkey.py passwd    change le mot de passe (les fichiers ne changent pas)
         python3 tools/profkey.py restore   autre machine : retrouve la clé avec le mot de passe
+        python3 tools/profkey.py seal X.enc   chiffre un secret saisi au clavier dans X.enc
+                                              (ex. rss/gh-token.enc : jeton GitHub du bouton « recharger »)
 
 Schéma :
 - clé maître K (32 octets aléatoires), gardée en local dans dev/prof.key (jamais commitée) ;
@@ -177,6 +179,18 @@ def main():
             sys.exit("Mot de passe incorrect.")
         _save_key(key)
         print(f"Clé restaurée dans {KEY_FILE.relative_to(ROOT)}.")
+    elif cmd == "seal" and len(sys.argv) == 3 and sys.argv[2].endswith(".enc"):
+        key = load_key()
+        if not key:
+            sys.exit(f"{KEY_FILE.relative_to(ROOT)} introuvable : « restore » d'abord.")
+        dest = (ROOT / sys.argv[2]).resolve()
+        # Sans terminal (« ! » de Claude Code), le secret arrive par un tube : wl-paste | …
+        secret = (getpass.getpass("Secret (rien ne s'affiche) : ") if sys.stdin.isatty()
+                  else sys.stdin.read()).strip().encode()
+        if not secret:
+            sys.exit("Rien saisi.")
+        dest.write_bytes(encrypt(key, dest.relative_to(ROOT).as_posix(), secret))
+        print(f"Écrit : {dest.relative_to(ROOT)} (chiffré, à committer).")
     else:
         sys.exit(__doc__.split("\n\n")[1])
 
