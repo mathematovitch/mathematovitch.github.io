@@ -41,6 +41,8 @@ TABS = [
     ("Sénégal", [
         ("SeneNews", "https://www.senenews.com", "https://www.senenews.com/feed", ""),
         ("Seneweb", "https://www.seneweb.com", "https://www.seneweb.com/feed", ""),
+        ("APS", "https://aps.sn", "https://aps.sn/feed/", ""),
+        ("Le Soleil", "https://lesoleil.sn", "https://lesoleil.sn/feed/", ""),
     ]),
     ("Numérique", [
         ("Korben", "https://korben.info", "https://korben.info/feed", ""),
