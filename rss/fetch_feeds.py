@@ -28,18 +28,26 @@ TABS = [
         ("France Info", "https://www.francetvinfo.fr", "https://www.francetvinfo.fr/titres.rss", ""),
         ("Le Monde", "https://www.lemonde.fr", "https://www.lemonde.fr/rss/une.xml", ""),
         ("Le Figaro", "https://www.lefigaro.fr", "https://www.lefigaro.fr/rss/figaro_actualites.xml", ""),
+        ("Libération", "https://www.liberation.fr", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml", ""),
+        ("France 24", "https://www.france24.com/fr/france/", "https://www.france24.com/fr/france/rss", ""),
     ]),
     ("Actu monde", [
         ("BBC News", "https://www.bbc.com/news", "https://feeds.bbci.co.uk/news/world/rss.xml", ""),
         ("New York Times", "https://www.nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", ""),
+        ("Deutsche Welle", "https://www.dw.com/en/", "https://rss.dw.com/rdf/rss-en-all", ""),
         ("Le Grand Continent", "https://legrandcontinent.eu/fr/", "https://legrandcontinent.eu/fr/feed/", ""),
         ("Le Monde diplomatique", "https://www.monde-diplomatique.fr", "https://www.monde-diplomatique.fr/rss/", ""),
+    ]),
+    ("Sénégal", [
+        ("SeneNews", "https://www.senenews.com", "https://www.senenews.com/feed", ""),
+        ("Seneweb", "https://www.seneweb.com", "https://www.seneweb.com/feed", ""),
     ]),
     ("Numérique", [
         ("Korben", "https://korben.info", "https://korben.info/feed", ""),
         ("Next", "https://next.ink", "https://next.ink/feed/", ""),
         ("Numerama", "https://www.numerama.com", "https://www.numerama.com/feed/", ""),
         ("Ars Technica", "https://arstechnica.com", "https://feeds.arstechnica.com/arstechnica/index", ""),
+        ("The Verge", "https://www.theverge.com", "https://www.theverge.com/rss/index.xml", ""),
     ]),
     ("Hacker News", [
         ("Front page", "https://news.ycombinator.com", "https://news.ycombinator.com/rss", ""),
@@ -49,23 +57,24 @@ TABS = [
         ("Newest (100+ pts)", "https://news.ycombinator.com/newest", "https://hnrss.org/newest?points=100", ""),
         ("Ask HN", "https://news.ycombinator.com/ask", "https://hnrss.org/ask", ""),
     ]),
-    ("Actu ciné", [
+    ("Culture", [
         ("Écran Large", "https://www.ecranlarge.com", "https://www.ecranlarge.com/rss", ""),
-        ("Allociné", "https://www.allocine.fr", "https://www.allocine.fr/rss/news.xml", ""),
-        ("Télérama Cinéma", "https://www.telerama.fr/cinema", "https://www.telerama.fr/rss/cinema.xml", ""),
-        ("Le Monde Cinéma", "https://www.lemonde.fr/cinema/", "https://www.lemonde.fr/cinema/rss_full.xml", ""),
+        ("Télérama", "https://www.telerama.fr", "https://www.telerama.fr/rss/une.xml", ""),
+        ("Le Monde Culture", "https://www.lemonde.fr/culture/", "https://www.lemonde.fr/culture/rss_full.xml", ""),
+        ("Critikat", "https://www.critikat.com", "https://www.critikat.com/feed/", ""),
     ]),
     ("Jeux vidéo", [
         ("Rock Paper Shotgun", "https://www.rockpapershotgun.com", "https://www.rockpapershotgun.com/feed", ""),
         ("Canard PC", "https://www.canardpc.com", "https://www.canardpc.com/feed/", ""),
         ("Gamekult", "https://www.gamekult.com", "https://www.gamekult.com/feed.xml", ""),
         ("NoFrag", "https://nofrag.com", "https://nofrag.com/feed/", ""),
-        ("Jeuxvideo.com", "https://www.jeuxvideo.com", "https://www.jeuxvideo.com/rss/rss.xml", ""),
     ]),
     ("Radio", [
         ("France Culture", "https://www.radiofrance.fr/franceculture", "https://www.radiofrance.fr/franceculture/rss", ""),
-        ("France Inter", "https://www.radiofrance.fr/franceinter", "https://www.radiofrance.fr/franceinter/rss", ""),
         ("France Musique", "https://www.radiofrance.fr/francemusique", "https://www.radiofrance.fr/francemusique/rss", ""),
+        ("Les Pieds sur terre", "https://www.radiofrance.fr/franceculture/podcasts/les-pieds-sur-terre", "https://radiofrance-podcast.net/podcast09/rss_10078.xml", ""),
+        # tous les podcasts Louie Media (Passages, Émotions, À petit feu…) : flux WordPress des épisodes
+        ("Louie Media", "https://louiemedia.com", "https://louiemedia.com/feed/?post_type=episode", ""),
     ]),
 ]
 
