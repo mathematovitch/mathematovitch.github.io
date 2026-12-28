@@ -24,68 +24,48 @@ TIMEOUT = 10  # s ; à 20, Shangols (injoignable depuis GitHub) faisait durer le
 # (onglet, [(nom, site, url du flux, suffixe à retirer des titres)]) ; l'ordre ici est celui des onglets
 # (les plus lus d'abord). Un flux qui ne répond pas depuis GitHub coûte TIMEOUT s à tout le relevé.
 TABS = [
-    ("Actu", [
+    ("Actu France", [
         ("France Info", "https://www.francetvinfo.fr", "https://www.francetvinfo.fr/titres.rss", ""),
         ("Le Monde", "https://www.lemonde.fr", "https://www.lemonde.fr/rss/une.xml", ""),
-        ("Mediapart", "https://www.mediapart.fr", "https://www.mediapart.fr/articles/feed", ""),
-        ("Libération", "https://www.liberation.fr", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml", ""),
         ("Le Figaro", "https://www.lefigaro.fr", "https://www.lefigaro.fr/rss/figaro_actualites.xml", ""),
-        ("Courrier international", "https://www.courrierinternational.com", "https://www.courrierinternational.com/feed/all/rss.xml", ""),
-        ("New York Times", "https://www.nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", ""),
+    ]),
+    ("Actu monde", [
         ("BBC News", "https://www.bbc.com/news", "https://feeds.bbci.co.uk/news/world/rss.xml", ""),
-        # le flux du Guardian refuse les requêtes automatiques : on passe par Google Actualités
-        ("The Guardian", "https://www.theguardian.com/international",
-         "https://news.google.com/rss/search?q=site:theguardian.com/world&hl=en-GB&gl=GB&ceid=GB:en",
-         " - The Guardian"),
-        ("Le Monde diplomatique", "https://www.monde-diplomatique.fr", "https://www.monde-diplomatique.fr/rss/", ""),
+        ("New York Times", "https://www.nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", ""),
         ("Le Grand Continent", "https://legrandcontinent.eu/fr/", "https://legrandcontinent.eu/fr/feed/", ""),
+        ("Le Monde diplomatique", "https://www.monde-diplomatique.fr", "https://www.monde-diplomatique.fr/rss/", ""),
     ]),
     ("Numérique", [
         ("Korben", "https://korben.info", "https://korben.info/feed", ""),
         ("Next", "https://next.ink", "https://next.ink/feed/", ""),
         ("Numerama", "https://www.numerama.com", "https://www.numerama.com/feed/", ""),
-        ("LinuxFr.org", "https://linuxfr.org", "https://linuxfr.org/news.atom", ""),
-        ("Framablog", "https://framablog.org", "https://framablog.org/feed/", ""),
-        ("Presse-citron", "https://www.presse-citron.net", "https://www.presse-citron.net/feed/", ""),
-        ("Frandroid", "https://www.frandroid.com", "https://www.frandroid.com/feed", ""),
         ("Ars Technica", "https://arstechnica.com", "https://feeds.arstechnica.com/arstechnica/index", ""),
-        ("The Verge", "https://www.theverge.com", "https://www.theverge.com/rss/index.xml", ""),
-        ("Simon Willison", "https://simonwillison.net", "https://simonwillison.net/atom/entries/", ""),
     ]),
     ("Hacker News", [
         ("Front page", "https://news.ycombinator.com", "https://news.ycombinator.com/rss", ""),
         ("Lobsters", "https://lobste.rs", "https://lobste.rs/rss", ""),
+        ("Show HN", "https://news.ycombinator.com/show", "https://hnrss.org/show", ""),
         ("Best", "https://news.ycombinator.com/best", "https://hnrss.org/best", ""),
         ("Newest (100+ pts)", "https://news.ycombinator.com/newest", "https://hnrss.org/newest?points=100", ""),
         ("Ask HN", "https://news.ycombinator.com/ask", "https://hnrss.org/ask", ""),
-        ("Show HN", "https://news.ycombinator.com/show", "https://hnrss.org/show", ""),
     ]),
-    ("Culture", [
-        ("Allociné", "https://www.allocine.fr", "https://www.allocine.fr/rss/news.xml", ""),
-        ("Les Inrocks", "https://www.lesinrocks.com",
-         "https://news.google.com/rss/search?q=site:lesinrocks.com&hl=fr&gl=FR&ceid=FR:fr",
-         " - Les Inrockuptibles"),
-        ("Télérama", "https://www.telerama.fr", "https://www.telerama.fr/rss/une.xml", ""),
-        ("Le Monde Culture", "https://www.lemonde.fr/culture/", "https://www.lemonde.fr/culture/rss_full.xml", ""),
+    ("Actu ciné", [
         ("Écran Large", "https://www.ecranlarge.com", "https://www.ecranlarge.com/rss", ""),
-        ("Pitchfork", "https://pitchfork.com", "https://pitchfork.com/rss/news/", ""),
-        ("The Quietus", "https://thequietus.com", "https://thequietus.com/feed/", ""),
-        ("Gonzaï", "https://gonzai.com", "https://gonzai.com/feed/", ""),
+        ("Allociné", "https://www.allocine.fr", "https://www.allocine.fr/rss/news.xml", ""),
+        ("Télérama Cinéma", "https://www.telerama.fr/cinema", "https://www.telerama.fr/rss/cinema.xml", ""),
+        ("Le Monde Cinéma", "https://www.lemonde.fr/cinema/", "https://www.lemonde.fr/cinema/rss_full.xml", ""),
+    ]),
+    ("Jeux vidéo", [
+        ("Rock Paper Shotgun", "https://www.rockpapershotgun.com", "https://www.rockpapershotgun.com/feed", ""),
+        ("Canard PC", "https://www.canardpc.com", "https://www.canardpc.com/feed/", ""),
+        ("Gamekult", "https://www.gamekult.com", "https://www.gamekult.com/feed.xml", ""),
+        ("NoFrag", "https://nofrag.com", "https://nofrag.com/feed/", ""),
+        ("Jeuxvideo.com", "https://www.jeuxvideo.com", "https://www.jeuxvideo.com/rss/rss.xml", ""),
     ]),
     ("Radio", [
         ("France Culture", "https://www.radiofrance.fr/franceculture", "https://www.radiofrance.fr/franceculture/rss", ""),
         ("France Inter", "https://www.radiofrance.fr/franceinter", "https://www.radiofrance.fr/franceinter/rss", ""),
         ("France Musique", "https://www.radiofrance.fr/francemusique", "https://www.radiofrance.fr/francemusique/rss", ""),
-    ]),
-    ("Jeux vidéo", [
-        ("Gamekult", "https://www.gamekult.com", "https://www.gamekult.com/feed.xml", ""),
-        ("Canard PC", "https://www.canardpc.com", "https://www.canardpc.com/feed/", ""),
-        ("Jeuxvideo.com", "https://www.jeuxvideo.com", "https://www.jeuxvideo.com/rss/rss.xml", ""),
-        ("Gameblog", "https://www.gameblog.fr", "https://www.gameblog.fr/rss.php", ""),
-        ("JeuxActu", "https://www.jeuxactu.com", "https://www.jeuxactu.com/rss/ja.rss", ""),
-        ("NoFrag", "https://nofrag.com", "https://nofrag.com/feed/", ""),
-        ("ActuGaming", "https://www.actugaming.net", "https://www.actugaming.net/feed/", ""),
-        ("Rock Paper Shotgun", "https://www.rockpapershotgun.com", "https://www.rockpapershotgun.com/feed", ""),
     ]),
 ]
 
